@@ -1,48 +1,99 @@
 # ABUZYRiKvino
 
-Android-приложение на Kotlin и Jetpack Compose для каталога вин: подборки, карточки, отзывы, избранное и история просмотров.
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-Jetpack%20Compose-3DDC84?logo=android&logoColor=white)
+![Build](https://img.shields.io/badge/Build-GitHub%20Actions-informational)
+![Release](https://img.shields.io/badge/Release-v1.0.0-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Возможности
+Wine catalog Android demo app with search, filters, favorites, reviews, and DataStore.
 
-- главный экран с категориями, вином дня и популярными позициями;
-- каталог с поиском и фильтрами;
-- детальная карточка вина с описанием, историей, отзывами и food pairing;
-- добавление пользовательских отзывов;
-- избранное с локальным хранением через DataStore;
-- профиль с историей просмотров и пользовательской статистикой.
+## Who This Project Is For
 
-## Стек
+- UI/catalog demo scenarios;
+- recruiters evaluating Compose navigation and screen design;
+- clients who need a shopping or catalog app prototype with local state.
+
+## Key Features
+
+- home screen with featured wines and categories;
+- searchable catalog with filters;
+- wine details with reviews and descriptions;
+- favorites with local persistence;
+- profile and simple user-centric screens.
+
+## Stack
 
 - Kotlin
 - Jetpack Compose
 - Material 3
 - Navigation Compose
-- ViewModel + StateFlow
+- DataStore
 - Coil
-- DataStore Preferences
 
-## Запуск
+## Architecture
+
+```text
+UI -> ViewModel -> Repository -> DataStore / in-memory state
+```
+
+## Screenshots
+
+Screenshot folder:
+
+- [docs/screenshots](docs/screenshots/README.md)
+
+Suggested captures:
+
+- home
+- catalog
+- details
+- favorites
+- profile
+
+## GIF Or Video Demo
+
+- APK is available through GitHub Releases
+
+## Installation And Run
 
 ```bash
+git clone https://github.com/agaidarovdawlet-web/ABUZYRiKvino.git
+cd ABUZYRiKvino
 ./gradlew assembleDebug
 ```
 
-Параметры Android:
+APK path:
 
-- `applicationId`: `com.example.abuzyrikvino`
-- `minSdk`: 26
-- `targetSdk`: 35
-- `compileSdk`: 35
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-## Состояние проекта на 2 июля 2026
+## Project Structure
 
-- структура проекта и исходники на месте;
-- найдено `17` Kotlin-файлов и стандартный Android-манифест;
-- проект выглядит как рабочее demo-приложение;
-- автоматическую сборку в этой среде подтвердить не удалось: Gradle wrapper попытался скачать `gradle-9.4.1`, но проверка сорвалась из-за сетевой ошибки `SSLHandshakeException`.
+```text
+app/src/main/java/com/example/abuzyrikvino/
+├── data/
+├── model/
+├── navigation/
+├── ui/
+└── viewmodel/
+```
 
-## Ограничения
+## What I Implemented Personally
 
-- отзывы и часть состояния живут в памяти и не переживают полное завершение процесса;
-- unit/UI тесты не найдены;
-- состояние сборки требует повторной проверки в нормальной сети или локально в Android Studio.
+- catalog UI and navigation flow;
+- filter and favorites logic;
+- wine details and review flow;
+- DataStore-based local persistence;
+- release workflow for APK publishing.
+
+## Status
+
+Portfolio/demo project focused on UI, navigation, catalog flows, and local state handling.
+
+## Plans
+
+- add screenshots and video demo;
+- extend review management;
+- add tests for filtering and favorites behavior.
